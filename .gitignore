@@ -1,0 +1,36 @@
+node_modules/
+dist/
+.env*
+.local/
+*.sqlite*
+*client_secret*
+credentials*.json
+token*.json
+.DS_Store
+build/
+
+# Account configuration, provider credentials, local mail and reports
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.eml
+*.mbox
+*.db
+*.db-*
+*.log
+account.json
+accounts.json
+client*.json
+options*.json
+labels.json
+tracking.json
+report.json
+review.md
+mail-local/
+.mail/
+secrets/
+coverage/
+# Local design experiments
+design/

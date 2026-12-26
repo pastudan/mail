@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -11 792 594" width="64" height="48">
+  <defs>
+    <linearGradient id="shoulder" x1="0" y1="8" x2="0" y2="136" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fdcda3"/>
+      <stop offset=".48" stop-color="#fd934d"/>
+      <stop offset=".7" stop-color="#fc803c"/>
+      <stop offset="1" stop-color="#fc874c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#shoulder)" fill-rule="evenodd" d="
+    M117 0H651C728 0 768 44 768 118V451C768 529 725 572 651 572H117C43 572 0 529 0 451V118C0 44 40 0 117 0Z
+    M11 104Q18 87 31 74.1L332 288.52C364 311.33 404 311.33 436 288.52L737 74.1Q750 87 757 104L447 336.66C410.2 364.29 357.8 364.29 321 336.66Z"/>
+  <path fill="#fccfa9" d="
+    M117 0H651C711 0 745 34 737 74.1L436 288.52C404 311.33 364 311.33 332 288.52L31 74.1C23 34 57 0 117 0Z"/>
+</svg>
