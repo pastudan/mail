@@ -1,15 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -11 792 594" width="64" height="48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="231 329 792 594" width="64" height="48">
+  <title>Mail</title>
+  <!-- The two contours have opposite winding so the fold stays open in AppKit and browsers. -->
   <defs>
-    <linearGradient id="shoulder" x1="0" y1="8" x2="0" y2="136" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fdcda3"/>
-      <stop offset=".48" stop-color="#fd934d"/>
-      <stop offset=".7" stop-color="#fc803c"/>
-      <stop offset="1" stop-color="#fc874c"/>
+    <clipPath id="envelope">
+      <path d="
+        M351.2 340.46 H900.44
+        C927.77 340.46 957.22 347.15 981.66 372.55
+        C1004.88 396.68 1011 427.69 1011 461.67 V781.26
+        C1011 822.49 1004.82 853.09 982.95 877.51
+        C959.45 903.74 927.4 911.74 892.1 911.74 H361.54
+        C326.44 911.74 294.77 903.69 270.98 877.04
+        C249.17 852.62 243.28 821.78 243.28 783.34 V458.68
+        C243.28 426.13 249.33 396.64 271.84 372.65
+        C295.07 347.89 324.43 340.46 351.2 340.46 Z
+        M295.59 421.44 L263.95 458.54
+        C372.2 540.56 497.95 636.31 561.31 683.56
+        C583.22 699.89 604.64 706.43 626.6 706.43
+        C647.84 706.43 669.64 700.25 690.65 684.4
+        C780.79 616.41 884.78 536.88 988.43 458.34 L956.3 421.51
+        C862.39 490.57 759.9 561.82 670.91 622.8
+        C655.1 633.64 640.14 637.1 627 637.1
+        C612.9 637.1 597.95 633.4 581.05 621.74
+        C485.55 555.83 389.64 487.56 295.59 421.44 Z"/>
+    </clipPath>
+    <radialGradient id="left" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"
+                    gradientTransform="matrix(.6422 0 .4929 1 279.78 453.78)">
+      <stop stop-color="#fc7737"/>
+      <stop offset=".10" stop-color="#fc7c38"/>
+      <stop offset=".20" stop-color="#fd833b"/>
+      <stop offset=".25" stop-color="#fc873f"/>
+      <stop offset=".30" stop-color="#fc8c45"/>
+      <stop offset=".35" stop-color="#fd9651"/>
+      <stop offset=".45" stop-color="#fca463"/>
+      <stop offset=".50" stop-color="#fdad70"/>
+      <stop offset=".60" stop-color="#fcb77f"/>
+      <stop offset=".67" stop-color="#fdc18f"/>
+      <stop offset=".80" stop-color="#fcc394"/>
+      <stop offset="1" stop-color="#fccfaa"/>
+    </radialGradient>
+    <radialGradient id="right" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"
+                    gradientTransform="matrix(-.5685 0 -.6171 1 958.83 467.19)">
+      <stop stop-color="#fc7434"/>
+      <stop offset=".15" stop-color="#fa7836"/>
+      <stop offset=".25" stop-color="#fd7f38"/>
+      <stop offset=".35" stop-color="#fc863f"/>
+      <stop offset=".40" stop-color="#fc8d47"/>
+      <stop offset=".45" stop-color="#fc9651"/>
+      <stop offset=".55" stop-color="#fda464"/>
+      <stop offset=".60" stop-color="#fdac6f"/>
+      <stop offset=".70" stop-color="#fcb67e"/>
+      <stop offset=".80" stop-color="#fdc394"/>
+      <stop offset=".90" stop-color="#fccca4"/>
+      <stop offset="1" stop-color="#fccfaa"/>
+    </radialGradient>
+    <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="452" x2="0" y2="462">
+      <stop stop-color="#fc874c" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#fc874c" stop-opacity=".12"/>
+      <stop stop-color="#fc874c" offset="1"/>
+    </linearGradient>
+    <linearGradient id="flap" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="637">
+      <stop stop-color="#fdd0aa"/>
+      <stop offset=".45" stop-color="#fccfa9"/>
+      <stop offset=".95" stop-color="#fdcfa8"/>
+      <stop offset="1" stop-color="#fbd3b2"/>
+    </linearGradient>
+    <linearGradient id="charcoal" gradientUnits="userSpaceOnUse" x1="0" y1="421" x2="0" y2="707">
+      <stop stop-color="#292928"/>
+      <stop offset="1" stop-color="#222221"/>
     </linearGradient>
   </defs>
-  <path fill="url(#shoulder)" fill-rule="evenodd" d="
-    M117 0H651C728 0 768 44 768 118V451C768 529 725 572 651 572H117C43 572 0 529 0 451V118C0 44 40 0 117 0Z
-    M11 104Q18 87 31 74.1L332 288.52C364 311.33 404 311.33 436 288.52L737 74.1Q750 87 757 104L447 336.66C410.2 364.29 357.8 364.29 321 336.66Z"/>
-  <path fill="#fccfa9" d="
-    M117 0H651C711 0 745 34 737 74.1L436 288.52C404 311.33 364 311.33 332 288.52L31 74.1C23 34 57 0 117 0Z"/>
+  <!-- Back the cut with charcoal so it stays dark on light browser tabs. -->
+  <path id="ink" fill="url(#charcoal)" d="M294 405 627 610 957 405 1000 460 705 703 Q627 753 549 703 L254 460Z"/>
+  <g clip-path="url(#envelope)">
+    <!-- Composite the gradients together before antialiasing the outer contour in AppKit. -->
+    <g opacity=".9999">
+      <path fill="url(#left)" d="M240 330H630V465H240Z"/>
+      <path fill="url(#right)" d="M625 330H1015V465H625Z"/>
+      <path fill="url(#body)" d="M240 450H1015V915H240Z"/>
+      <path fill="url(#flap)" d="
+        M351.69 340.46
+        C333.29 340.46 303.37 350.22 293.44 380.53
+        C288.46 395.74 290.58 408.59 295.59 421.44
+        L627 664 956.3 421.51
+        C962.36 409.57 964.56 393.84 959.5 378.62
+        C949.51 348.58 919.48 340.46 900.29 340.46 Z"/>
+    </g>
+  </g>
 </svg>

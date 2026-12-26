@@ -193,20 +193,31 @@ import WebKit
         panel.allowsMultipleSelection=parameters.allowsMultipleSelection
         panel.beginSheetModal(for:window){ result in completionHandler(result == .OK ? panel.urls : nil) }
     }
-    // Use the envelope silhouette as a template at menu size so macOS can
-    // match the wallpaper and highlight. The same SVG can also render in orange.
+    private func menuIcon(monochrome: Bool) -> NSImage? {
+        guard let file = Bundle.main.resourceURL?.appendingPathComponent("dist/marks/mail.svg"),
+              let svg = try? XMLDocument(contentsOf: file, options: .nodeLoadExternalEntitiesNever)
+        else { return nil }
+        // A template uses only alpha. Leave the fold open when macOS tints it.
+        if monochrome {
+            let ink = try? svg.nodes(forXPath: "//*[@id='ink']").first
+            ink?.detach()
+        }
+        let icon = NSImage(data: svg.xmlData)
+        icon?.size = NSSize(width: 20, height: 15)
+        icon?.isTemplate = monochrome
+        return icon
+    }
+
     private func updateMenuBar() {
         let defaults = UserDefaults.standard
         let visible = !defaults.bool(forKey: "hideMenuIcon")
         statusToggle?.state = visible ? .on : .off
         if let item = statusItem { NSStatusBar.system.removeStatusItem(item) }
         statusItem = nil
-        guard visible, let file = Bundle.main.resourceURL?.appendingPathComponent("dist/marks/mail.svg"),
-              let icon = NSImage(contentsOf: file) else { return }
+        guard visible, let icon = menuIcon(monochrome: defaults.bool(forKey: "monochromeMenuIcon"))
+        else { return }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem = item
-        icon.size = NSSize(width: 20, height: 15)
-        icon.isTemplate = defaults.bool(forKey: "monochromeMenuIcon")
         item.button?.image = icon
         item.button?.toolTip = "Mail"
         item.button?.setAccessibilityLabel("Mail")
@@ -229,10 +240,10 @@ import WebKit
     }
     @objc private func toggleColor(_ sender: NSMenuItem) {
         let mono = sender.state != .on
+        guard let icon = menuIcon(monochrome: mono) else { return }
         UserDefaults.standard.set(mono, forKey: "monochromeMenuIcon")
         sender.state = mono ? .on : .off
-        statusItem?.button?.image?.isTemplate = mono
-        statusItem?.button?.needsDisplay = true
+        statusItem?.button?.image = icon
     }
     @objc private func toggleMenuBar() {
         UserDefaults.standard.set(statusItem != nil, forKey: "hideMenuIcon")
