@@ -74,6 +74,10 @@ import WebKit
     private var started = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        UserDefaults.standard.register(defaults: [
+            "hideMenuIcon": true,
+            "monochromeMenuIcon": true
+        ])
         menus()
         updateMenuBar()
         let frame = NSScreen.main?.visibleFrame ?? NSRect(x:0,y:0,width:1300,height:850)
