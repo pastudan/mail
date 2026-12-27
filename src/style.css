@@ -1744,6 +1744,8 @@ input[type='checkbox']:disabled {
   font-weight: 550;
 }
 .mailLogo {
+  /* Only the fold needs a backing. The rounded corners stay transparent. */
+  background: linear-gradient(#1c1c1e 0 0) center 25% / 87.5% 58.333% no-repeat;
   width: 34px;
   height: auto;
   pointer-events: none;
